@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SkyView: Linux Introduction</title>
+    <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+    <header class="skyview-header">
+        SkyView<br>&nbsp;
+    </header>
+
+    <section>
+        <h1 class="topic-title">Linux Introduction</h1>
+        <p></p>
+    </section>
+
+    <section>
+        <h2>Introduction:</h2>
+        <p>
+            Linux is an operating system that runs many types of computing devices from the
+            common desktop computer to mobile phones, thermostats, TV Streaming devices,
+            electric vehicles, supercomputers, and most of the internet.
+            <br>Anything and Everything!<br>
+            It is globally popular due to its stability, reliability, security, and low or
+            no cost entry point.
+            Linux variants are typically free, but you can purchase professional support.
+       </p>
+    </section>
+
+    <!-- CONVENTIONS ############################  -->
+    <section>
+        <h2>Conventions used in this Guide:</h2>
+        <p>
+            <span style="line-height: 2.8em;"><u>This guide uses the following conventions:</u></span><br>
+            <span class="topic">Topics</span> are shown in green and bold<br>
+            <span class="cmd">Commands</span> are shown in bold blue on a brown background<br>
+            <span class="args">Command arguments</span> are shown in white on a brown background<br>
+            <span class="vars">%Variables%</span> and placeholders in italic light-blue text<br>
+            <span class="mn">mnemonics</span>* are shown in bold purple text<br>
+            <span class="key">[KEY]</span> indicates a key on the keyboard, for example: 
+                <span class="key">[ENTER]</span> or <span class="key">[TAB]</span>.<br>
+            <span style="display: inline-block; margin-top: .5em;">
+                * Mnemonics associate commands with their descriptions</span><br>
+            For example: The <span class="cmd">ls</span> command comes from its description 
+                "<span class="mn">L</span>i<span class="mn">s</span>t contents of a directory"<br>
+            <br>
+            Lastly, this guide is not a comprehensive Linux guide. It is meant to be a starting point for<br>
+            those who are new to Linux. Only the most common flags and modifiers will be covered.<br>
+            For more information, please refer to the :future link: man pages.
+    </section>
+
+    <section>
+        <h2>Linux Distributions:</h2>
+        <p>
+            Linux is available in many different distributions, or "distros".<br>
+            Common distros include Fedora, Debian, Ubuntu, and Arch Linux
+            While there is variation in features and functionality this guide will focus on distro agnostic commands and concepts.
+        </p>
+    </section>
+
+    <section>
+        <h2>Linux Commands & Topics</h2>
+
+        <!-- # Shell ########################## -->
+        <div class="mini-section">
+            <h3><span class="topic">Shell</span></h3>
+            <div class="prime-text">
+                A shell is a text-based interface you use to interact with a Linux computer.
+            </div>
+            <div class="sub-text">
+                 Instead of clicking buttons, you type commands, and the shell translates those commands into 
+                 actions the operating system understands.<br>
+                <div class="skyview-thoughts">
+                    <u>SkyView Thoughts</u>: If I type "tiger", is there an actual tiger here?<br>
+                    For your sake, I hope not! The word tiger is a graphical representation of a tiger.
+                    Therefore, I submit that the shell is just a highly efficient GUI (Graphical User Interface).<br>
+                    Some users click a tiger, some type "tiger", not much difference.
+                </div>
+                <br>
+            </div>
+        </div>
+
+Need a section here outlining the structure of a command
+
+        <!-- # AutoComplete ########################## -->
+        <div class="mini-section">
+            <h3><span class="topic">Auto Complete</span></h3>
+            <div class="prime-text">
+                Most Linux shells offer autocomplete to cut down on typing.
+            </div>
+            <div class="sub-text">
+                For both paths and commands, once you've typed enough characters to uniquely identify a 
+                command, directory, or file, pressing <span class="key">[TAB]</span> will cause the rest  
+                of the name to be auto-completed. If the typed portion of the name does not match a single 
+                item, quickly pressing <span class="key">[TAB][TAB]</span> the shell will list out all 
+                potential matches.<br>
+                <br><br>
+            </div>
+        </div>
+
+        <!-- # Path ########################## -->
+        <div class="mini-section">
+            <h3><span class="topic">Path</span></h3>
+            A directory(folder) location on Linux is called a "path".<br>
+            <div class="sub-text">
+                A path consists of a list of nested directories separated by a ' / '<br>
+                <span style="padding-left: 30px;">xWindows paths are very similar but use ' \ '</span><br>
+                Typically, when you login to a Linux host you start in the following path:
+                <span style="padding-left: 30px;">/home/</span><span class="vars">%username%</span>
+                        <span style="padding-left: 30px;">This is called your "home" directory.</span><br>
+                <br>
+            </div>
+            <div class="sub-text">
+                Just like with autocomplete, Linux is big on saving keystrokes.<br>
+                As such, there are a few special characters that work with most commands,
+                and stand-in for common paths.<br>
+                <span class="args" style="margin-left: 30px;"><b>~</b></span><span style="padding-left: 30px;">"My home directory" (tilda = home directory)</span><br>
+                <span class="args" style="margin-left: 30px;"><b>.</b></span><span style="padding-left: 30px;">"The current directory" (dot* = current directory)</span><br>
+                <span class="args" style="margin-left: 30px;"><b>..</b></span><span style="padding-left: 21px;">"The directory one level up" (dot dot* = parent directory)</span><br>
+                <span class="args" style="margin-left: 30px;"><b>-</b></span><span style="padding-left: 30px;">"The directory I was in before this one" (dash = previous directory)</span><br>
+                <span style="margin-left: 75px;">* dot is Linux slang for a period character "."</span><br>
+                <span style="line-height: 3.1em;">Example: 
+                    <span class="cmdline">
+                        <span class="cmd">cd </span>
+                        <span class="args">~</span>
+                    </span> will take you to your home directory</span><br>
+                Example: 
+                    <span class="cmdline">
+                        <span class="cmd">cd </span>
+                        <span class="args">..</span>
+                    </span> will take you up one directory level</span><br>
+                <div class="skyview-thoughts">
+                    <u>SkyView Thoughts</u>: Linux must be a tree, because it has roots.<br>
+                    The term "root" has several meanings depending on context in linux.<br>
+                    In the context of paths, "root" refers to the top-level directory of the filesystem, 
+                    denoted by a single forward slash (/).<br>
+                    However, "root" can also refer to the root user as well as the root user's home directory (/root).
+                    The root user is the superuser account with full administrative privileges.<br>
+                    /root should referred to as "root's home" to avoid confusion with the top-level directory.
+                </div>
+                <br><br>
+            </div>
+        </div>
+
+        <!-- # pwd  ########################## -->
+        <div class="mini-section">
+            <h3><span class="cmd">pwd</span></h3>
+            <div class="prime-text">
+            <span class="mn">P</span>rint <span class="mn">W</span>orking <span class="mn">D</span>irectory
+              <span style="padding-left: 10px; padding-right: 10px;" display: inline;>-or-</span>
+              <span class="mn">P</span>resent <span class="mn">W</span>orking <span class="mn">D</span>irectory<br>
+                The directory path you are currently inside of is called the "working directory".
+                <br><br>
+            </div>
+        </div>
+
+        <!-- # cd  ########################## -->
+        <div class="mini-section">
+            <h3><span class="cmd">cd</span></h3>
+            <span class="mn">C</span>hange <span class="mn">D</span>irectory<br>
+            <div class="prime-text">
+                Change location to a different directory path.
+            </div>
+            <div class="sub-text">
+                <span class="cmdline">
+                    <span class="cmd">cd </span>
+                    <span class="vars">%/path/to/destination%</span>
+                </span>
+                <span style="margin-left: 30px;">will change to the specified directory</span><br>
+                Examples:<br>
+                <span class="cmdline" style="margin-left: 20px;">
+                    <span class="cmd">cd </span>
+                    <span class="args">/var/log</span>
+                </span>
+                <span style="margin-left: 30px;">will change to the /var/log directory</span><br>
+                <span class="cmdline" style="margin-left: 20px;">
+                    <span class="cmd">cd </span>
+                    <span class="args">~</span>
+                </span>
+                <span style="margin-left: 30px;">will change to your home directory</span><br>
+                <br><br>
+            </div>
+        </div>
+    
+        <!-- # Hidden Files ########################## -->
+        <div class="mini-section">
+            <h3><span class="topic">Hidden Files</span></h3>
+            <div class="prime-text">
+                When a filename starts with a dot ".", it is called a "hidden" file
+            </div>
+            <div class="sub-text">
+                Hiding files is <b><i>not</i></b> a security mechanism.<br>
+                Hidden files are used to reduce clutter caused by configuration files when reviewing 
+                the contents of a directory.<br>
+                <br>
+            </div>
+        </div>
+
+
+        <!-- SAMPLE ENTRY ############################## -->
+        <div style="height: 100px;"></div>
+        <div class="mini-section">
+            <h3><span class="topic">cmd/topic example</span></h3>
+            <div class="prime-text">
+                Description goes here and includes mnemonics<br>
+            </div>
+            <div class="sub-text">
+            Explanatory sub-text goes here, including listing command options and such<br>
+            <span style="padding-left: 30px;">A sub sub topic can go here</span><br>
+            Typically, when you login to a Linux host you start in the following path:<br>
+            <span style="padding-left: 30px;">Always end with a:
+                    <span style="padding-left: 30px;">break.</span></span><br>
+            <br><br>
+            </div>
+        </div>
+    </section>
+<div style="height: 600px;"></div>
+</body>
+</html>

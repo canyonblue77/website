@@ -1,0 +1,109 @@
+
+/* {
+    border: 1px solid #000000;
+} */
+body {
+    background: #2a2525;
+    color: #dddddd;
+    font-family: Inter, sans-serif;
+    font-size: 1.3rem;
+
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+
+    line-height: 1.7;
+    text-align: center;
+}
+section {
+    border-bottom: 3px dashed #8A002A;
+}
+/* Possible deletion */
+section.discussion {
+    border-bottom: none;
+}
+h2 {
+    color: #8A002A;
+    line-height: 1.9;
+}
+p {
+    margin-bottom: 1.5rem;
+}
+h3 {
+    font-family: Merriweather, serif;
+    line-height: 1.0;
+}
+.skyview-header {
+    color: #8A002A;
+    padding: 1rem;
+    text-align: center;
+    justify-content: center;
+    border-bottom: 3px dashed #8A002A;
+}
+.topic-title {
+    font-family: Merriweather, serif;
+    color: #42CFE0;
+}
+/* #42CFE0  1E3A5F*/
+.topic {
+    color: #2ca864;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+.mini-section {
+    width: 80%;
+    margin: 0 auto;
+    border-bottom: 1px solid #8A002A;
+    text-align: left;
+}
+.sub-text {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    padding-left: 30px;
+}
+.cmdline {
+    background-color: #612121;
+    font-family: monospace;
+    text-decoration: none;
+    padding-left: 3px;
+    padding-right: 3px;
+    border-radius: 7px;
+    padding-bottom: 1px;
+}
+.args {
+    color: #ffffff;
+    font-weight: lighter;
+}
+.cmd {
+    color: #53a4f5;
+    font-weight: bold;
+}
+.vars {
+    color: #42CFE0;
+    font-style: italic;
+    font-size: 1.0rem;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+.mn {
+    color: #bb31da;
+    font-weight: bold;
+    text-decoration: none;
+}
+.key {
+      background: #000000;
+      color: #ffffff;
+      padding-left: 5px;
+      padding-right: 5px;
+      border-radius: 5px;
+      padding-bottom: 1px;
+      font-family: 'Courier New', monospace;
+}
+
+.skyview-thoughts {
+    background: #423528;
+    color: #d6c782;
+    margin-top: 2rem;
+    margin-left: 3rem;
+    margin-right: 3rem;
+    padding: 1rem;
+}

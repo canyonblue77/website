@@ -57,7 +57,7 @@ section {
     border-bottom: 3px dashed #8A002A;
 }
 
-last-section {
+.last-section {
     border-bottom: none;
 }
 
