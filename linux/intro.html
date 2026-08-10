@@ -34,9 +34,9 @@
         <p>
             <span style="line-height: 2.8em;"><u>This guide uses the following conventions:</u></span><br>
             <span class="topic">Topics</span> are shown in green and bold<br>
-            <span class="cmd">Commands</span> are shown in bold blue on a brown background<br>
-            <span class="args">Command arguments</span> are shown in white on a brown background<br>
-            <span class="vars">%Variables%</span> and placeholders in italic light-blue text<br>
+            <span class="cmdline cmd">Commands</span> are shown in bold blue on a brown background<br>
+            <span class="cmdline args">Command arguments</span> and options are shown in white on a brown background<br>
+            <span class="vars">{Variables}</span> and placeholders in italic light-blue text<br>
             <span class="mn">mnemonics</span>* are shown in bold purple text<br>
             <span class="key">[KEY]</span> indicates a key on the keyboard, for example: 
                 <span class="key">[ENTER]</span> or <span class="key">[TAB]</span>.<br>
@@ -62,7 +62,7 @@
     <section>
         <h2>Linux Commands & Topics</h2>
 
-        <!-- # Shell ########################## -->
+        <!-- # Shell ####################################################################### -->
         <div class="mini-section">
             <h3><span class="topic">Shell</span></h3>
             <div class="prime-text">
@@ -81,9 +81,51 @@
             </div>
         </div>
 
-Need a section here outlining the structure of a command
 
-        <!-- # AutoComplete ########################## -->
+        <!-- # Command Structure ####################################################################### -->
+        <div class="mini-section">
+            <h3><span class="topic">Command Structure</span></h3>
+            <div class="prime-text">
+                The shell takes input that generally comes in the form of a primary command and then optionally
+                a collection of options and arguments.*
+            </div>
+            <div class="sub-text">
+                A hypothetical command:<br>
+                <span class="cmdline" style="margin-left: 20px;">
+                    <span class="cmd">mktiger </span>
+                    <span class="args">--large -g female Amara</span>
+                </span><br><br>
+                In this example, <span class="cmdline cmd">mktiger</span> is our hypothetical command which is typically an 
+                executable/binary. &nbsp;For this demo, we'll say that this command makes a tiger.</span><br><br>
+                <span>The options and arguments break down as follows:</span><br>
+                <div style="display: inline-flex; width: 100%; border-bottom: 3px solid #423528; padding-top: 5px; line-height: 2em; color:burlywood;">
+                    <div class="t1-1"><span class="args" style="color:burlywood;">Segment</span></div>
+                    <div class="t1-2"><span>Example Purpose</span></div>
+                    <div class="t1-3"><span>Name of components</span></div>
+                </div>
+                <div style="display: inline-flex; width: 100%; border-bottom: 3px solid #423528; padding-top: 5px; line-height: 2em;">
+                    <div class="t1-1"><span class="args">--large</span></div>
+                    <div class="t1-2"><span>make it a large tiger</span></div>
+                    <div class="t1-3"><span>Option, Flag, or Modifier</span></div>
+                </div>
+                <div style="display: inline-flex; width: 100%; border-bottom: 3px solid #423528; line-height: 2em;">
+                    <div class="t1-1"><span class="args">-g female</span></div>
+                    <div class="t1-2"><span>specify the gender(-g) as female</span></div>
+                    <div class="t1-3"><span>Option(-g) and Option Argument (female)</span></div>
+                </div>
+                <div style="display: inline-flex; width: 100%; line-height: 2em;">
+                    <div class="t1-1"><span class="args">Amara</span></div>
+                    <div class="t1-2"><span>the tiger's name will be Amara</span></div>
+                    <div class="t1-3"><span>Positional argument</span></div>
+                </div>
+                
+
+                <br><br>
+            </div>
+        </div>
+
+
+        <!-- # AutoComplete ####################################################################### -->
         <div class="mini-section">
             <h3><span class="topic">Auto Complete</span></h3>
             <div class="prime-text">
@@ -105,42 +147,43 @@ Need a section here outlining the structure of a command
             A directory(folder) location on Linux is called a "path".<br>
             <div class="sub-text">
                 A path consists of a list of nested directories separated by a ' / '<br>
-                <span style="padding-left: 30px;">xWindows paths are very similar but use ' \ '</span><br>
+                <span class="pad30">xWindows paths are very similar but use ' \ '</span><br>
                 Typically, when you login to a Linux host you start in the following path:
-                <span style="padding-left: 30px;">/home/</span><span class="vars">%username%</span>
-                        <span style="padding-left: 30px;">This is called your "home" directory.</span><br>
+                <span class="pad30">/home/</span><span class="vars">{username}</span>
+                        <span class="pad30">This is called your "home" directory.</span><br>
                 <br>
             </div>
             <div class="sub-text">
                 Just like with autocomplete, Linux is big on saving keystrokes.<br>
                 As such, there are a few special characters that work with most commands,
                 and stand-in for common paths.<br>
-                <span class="args" style="margin-left: 30px;"><b>~</b></span><span style="padding-left: 30px;">"My home directory" (tilda = home directory)</span><br>
-                <span class="args" style="margin-left: 30px;"><b>.</b></span><span style="padding-left: 30px;">"The current directory" (dot* = current directory)</span><br>
+                <span class="args" style="margin-left: 30px;"><b>~</b></span><span class="pad30">"My home directory" (tilda = home directory)</span><br>
+                <span class="args" style="margin-left: 30px;"><b>.</b></span><span class="pad30">"The current directory" (dot* = current directory)</span><br>
                 <span class="args" style="margin-left: 30px;"><b>..</b></span><span style="padding-left: 21px;">"The directory one level up" (dot dot* = parent directory)</span><br>
-                <span class="args" style="margin-left: 30px;"><b>-</b></span><span style="padding-left: 30px;">"The directory I was in before this one" (dash = previous directory)</span><br>
+                <span class="args" style="margin-left: 30px;"><b>-</b></span><span class="pad30">"The directory I was in before this one" (dash = previous directory)</span><br>
                 <span style="margin-left: 75px;">* dot is Linux slang for a period character "."</span><br>
                 <span style="line-height: 3.1em;">Example: 
                     <span class="cmdline">
                         <span class="cmd">cd </span>
                         <span class="args">~</span>
-                    </span> will take you to your home directory</span><br>
+                    </span> will take you to your home directory<br>
                 Example: 
                     <span class="cmdline">
                         <span class="cmd">cd </span>
                         <span class="args">..</span>
-                    </span> will take you up one directory level</span><br>
-                <div class="skyview-thoughts">
-                    <u>SkyView Thoughts</u>: Linux must be a tree, because it has roots.<br>
-                    The term "root" has several meanings depending on context in linux.<br>
-                    In the context of paths, "root" refers to the top-level directory of the filesystem, 
-                    denoted by a single forward slash (/).<br>
-                    However, "root" can also refer to the root user as well as the root user's home directory (/root).
-                    The root user is the superuser account with full administrative privileges.<br>
-                    /root should referred to as "root's home" to avoid confusion with the top-level directory.
-                </div>
-                <br><br>
+                    </span> will take you up one directory level<br>
+                </span>
             </div>
+            <div class="skyview-thoughts">
+                <u>SkyView Thoughts</u>: Linux must be a tree, because it has roots.<br>
+                The term "root" has several meanings depending on context in linux.<br>
+                In the context of paths, "root" refers to the top-level directory of the filesystem, 
+                denoted by a single forward slash (/).<br>
+                However, "root" can also refer to the root user as well as the root user's home directory (/root).
+                The root user is the superuser account with full administrative privileges.<br>
+                /root should referred to as "root's home" to avoid confusion with the top-level directory.
+            </div>
+            <br><br>
         </div>
 
         <!-- # pwd  ########################## -->
@@ -165,7 +208,7 @@ Need a section here outlining the structure of a command
             <div class="sub-text">
                 <span class="cmdline">
                     <span class="cmd">cd </span>
-                    <span class="vars">%/path/to/destination%</span>
+                    <span class="vars">{/path/to/destination}</span>
                 </span>
                 <span style="margin-left: 30px;">will change to the specified directory</span><br>
                 Examples:<br>
@@ -207,10 +250,10 @@ Need a section here outlining the structure of a command
             </div>
             <div class="sub-text">
             Explanatory sub-text goes here, including listing command options and such<br>
-            <span style="padding-left: 30px;">A sub sub topic can go here</span><br>
+            <span class="pad30">A sub sub topic can go here</span><br>
             Typically, when you login to a Linux host you start in the following path:<br>
-            <span style="padding-left: 30px;">Always end with a:
-                    <span style="padding-left: 30px;">break.</span></span><br>
+            <span class="pad30">Always end with a:
+                    <span class="pad30">break.</span></span><br>
             <br><br>
             </div>
         </div>
