@@ -49,7 +49,7 @@
             those who are new to Linux. Only the most common flags and modifiers will be covered.<br>
             For more information, please refer to the :future link: man pages.
     </section>
-
+    <span class="todo">Here I think we also need optional values, and maybe separate brown cmdline from command component</span>
     <section>
         <h2>Linux Distributions:</h2>
         <p>
@@ -70,10 +70,10 @@
             </div>
             <div class="sub-text">
                  Instead of clicking buttons, you type commands, and the shell translates those commands into 
-                 actions the operating system understands.<br>
+                 actions that the operating system understands.<br>
                 <div class="skyview-thoughts">
                     <u>SkyView Thoughts</u>: If I type "tiger", is there an actual tiger here?<br>
-                    For your sake, I hope not! The word tiger is a graphical representation of a tiger.
+                    I seriously hope not! In actuality the word tiger is a just graphical representation of a tiger.
                     Therefore, I submit that the shell is just a highly efficient GUI (Graphical User Interface).<br>
                     Some users click a tiger, some type "tiger", not much difference.
                 </div>
@@ -95,7 +95,7 @@
                     <span class="cmd">mktiger </span>
                     <span class="args">--large -g female Amara</span>
                 </span><br><br>
-                In this example, <span class="cmdline cmd">mktiger</span> is our hypothetical command which is typically an 
+                In this example, <span class="cmdline cmd">mktiger</span> is our hypothetical base command which is typically an 
                 executable/binary. &nbsp;For this demo, we'll say that this command makes a tiger.</span><br><br>
                 <span>The options and arguments break down as follows:</span><br>
                 <div style="display: inline-flex; width: 100%; border-bottom: 3px solid #423528; padding-top: 5px; line-height: 2em; color:burlywood;">
@@ -104,25 +104,38 @@
                     <div class="t1-3"><span>Name of components</span></div>
                 </div>
                 <div style="display: inline-flex; width: 100%; border-bottom: 3px solid #423528; padding-top: 5px; line-height: 2em;">
-                    <div class="t1-1"><span class="args">--large</span></div>
+                    <div class="t1-1"><span class="cmdline args">--large</span></div>
                     <div class="t1-2"><span>make it a large tiger</span></div>
                     <div class="t1-3"><span>Option, Flag, or Modifier</span></div>
                 </div>
                 <div style="display: inline-flex; width: 100%; border-bottom: 3px solid #423528; line-height: 2em;">
-                    <div class="t1-1"><span class="args">-g female</span></div>
+                    <div class="t1-1"><span class="cmdline args">-g female</span></div>
                     <div class="t1-2"><span>specify the gender(-g) as female</span></div>
                     <div class="t1-3"><span>Option(-g) and Option Argument (female)</span></div>
                 </div>
                 <div style="display: inline-flex; width: 100%; line-height: 2em;">
-                    <div class="t1-1"><span class="args">Amara</span></div>
+                    <div class="t1-1"><span class="cmdline args">Amara</span></div>
                     <div class="t1-2"><span>the tiger's name will be Amara</span></div>
                     <div class="t1-3"><span>Positional argument</span></div>
                 </div>
-                
-
+                <br><br>
+                Reviewing the table:<br>
+                The <span class="cmdline args">--large</span> is called an option, in particular this one is 
+                sometimes referred to as a "long option". ( Options can also be called flags or modifiers.)<br>
+                In the next row the 
+                <span class="cmdline args">-g</span> is a flag/option and <span class="cmdline args">female</span> is called
+                the option argument.<br>
+                The last line is for <span class="cmdline args">Amara</span> which is a postitional argument
+                (in this case it must go in the last position).<br>
+                <br>
+                All of them are collectively referred to as the arguments for/to the command<br>
+                <br><br>
+                * Additional complex command structures will be discussed later in the guide.
                 <br><br>
             </div>
         </div>
+
+        <span class="todo">Seperate command structure and flag/option/arg explanation</span>
 
 
         <!-- # AutoComplete ####################################################################### -->
@@ -203,14 +216,14 @@
             <h3><span class="cmd">cd</span></h3>
             <span class="mn">C</span>hange <span class="mn">D</span>irectory<br>
             <div class="prime-text">
-                Change location to a different directory path.
-            </div>
-            <div class="sub-text">
-                <span class="cmdline">
+                Change location to a different directory path.<br>
+                    <span class="cmdline">
                     <span class="cmd">cd </span>
                     <span class="vars">{/path/to/destination}</span>
                 </span>
-                <span style="margin-left: 30px;">will change to the specified directory</span><br>
+            </div>
+            <div class="sub-text">
+                Like moving to a different folder on a graphical OS</span><br>
                 Examples:<br>
                 <span class="cmdline" style="margin-left: 20px;">
                     <span class="cmd">cd </span>
@@ -224,8 +237,10 @@
                 <span style="margin-left: 30px;">will change to your home directory</span><br>
                 <br><br>
             </div>
+            <span class="todo">Include the extra symbol shortcuts</span>
         </div>
-    
+        
+
         <!-- # Hidden Files ########################## -->
         <div class="mini-section">
             <h3><span class="topic">Hidden Files</span></h3>
@@ -239,6 +254,53 @@
                 <br>
             </div>
         </div>
+
+
+        <!-- # ls  ########################## -->
+        <div class="mini-section">
+            <h3><span class="cmd">ls</span></h3>
+            <span class="mn">L</span>i<span class="mn">s</span>t<br>
+            <div class="prime-text">
+                List the contents of a directory, or details of a file<br>
+                <span class="cmdline">
+                    <span class="cmd">ls </span>
+                    <span class="args">[options]</span>
+                    <span class="vars">{/some/path}</span>
+                </span><br>
+            </div>
+            <div class="sub-text">
+                The path argument can be a directory or a file<br>
+                Assumes the current directory if none provided<br>
+                Common Options:<br>
+                <span class="cmdline args" style="margin-left: 20px;">-l</span>
+                <span class="pad30">"Show the <span class="mn">L</span>ong listing format"</span><br>
+                <span class="pad30">Shows each item on its own line with details like permissions, owner, size, etc.</span><br>
+
+                <span class="cmdline args" style="margin-left: 20px;">-a</span>
+                <span class="pad30">"Show <span class="mn">A</span>ll files"</span><br>
+                <span class="pad30">Hidden files (proceeded with a dot) will also be listed</span><br>
+
+                <span class="cmdline args" style="margin-left: 20px;">-t</span>
+                <span class="pad30">"Sort by <span class="mn">T</span>ime"</span><br>
+                <span class="pad30">Folder contents are by default sorted alpha-numerically; adding this option
+                    will sort them by last modified time.
+                </span><br>
+
+                <span class="cmdline args" style="margin-left: 20px;">-r</span>
+                <span class="pad30">"<span class="mn">R</span>everse current sort"</span><br>
+                <span class="pad30">Folder contents are sorted in reverse order</span><br>
+
+                <br><span class="todo">Add the plain English example</span>
+
+                <br><br>
+            </div>
+        </div>
+
+
+
+
+
+
 
 
         <!-- SAMPLE ENTRY ############################## -->
