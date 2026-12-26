@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Gamepad text entry</title>
+    <style>
+        :root {
+            --bg: #20242c;
+            --pan: #2b313c;
+            --ink: #eef0f4;
+            --dim: #929bab;
+            --hi: #4a5670;
+            --y: #f2c230;
+            --b: #ef6a62;
+            --a: #62c46b;
+            --x: #5aa7f0
+        }
+
+        body {
+            margin: 0 auto;
+            max-width: 860px;
+            padding: 16px;
+            background: var(--bg);
+            color: var(--ink);
+            font: 15px system-ui, sans-serif
+        }
+
+        textarea {
+            box-sizing: border-box;
+            width: 100%;
+            height: 110px;
+            font-size: 22px;
+            background: #fff;
+            color: #111;
+            border-radius: 6px;
+            padding: 8px
+        }
+
+        #words span {
+            display: inline-block;
+            padding: 2px 10px;
+            margin: 2px;
+            background: var(--pan);
+            border-radius: 4px
+        }
+
+        #words .on {
+            background: var(--ink);
+            color: var(--bg)
+        }
+
+        .pads {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin: 12px 0
+        }
+
+        .d {
+            display: grid;
+            grid-template: repeat(3, 48px)/repeat(3, 72px);
+            gap: 4px;
+            text-align: center
+        }
+
+        .d b {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--pan);
+            border-radius: 24px;
+            font-size: 18px;
+            overflow: hidden
+        }
+
+        .d small {
+            align-self: center;
+            color: var(--dim)
+        }
+
+        .wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 13px
+        }
+
+        td,
+        th {
+            border: 1px solid var(--hi);
+            padding: 4px;
+            white-space: nowrap
+        }
+
+        th {
+            color: var(--dim);
+            font-weight: 400
+        }
+
+        tr.on {
+            background: var(--hi)
+        }
+
+        #brand {
+            text-align: right;
+            font-weight: 700
+        }
+
+        #status {
+            color: var(--dim)
+        }
+    </style>
+</head>
+
+<body>
+    <textarea id="t" aria-label="Typed text"></textarea>
+    <div id="words"></div>
+    <p id="status">Connect a controller, then press any button.</p>
+    <div id="hint">
+        <p id="layer"></p>
+        <div class="pads">
+            <div class="d" id="rs"></div>
+            <div class="d" id="fb"></div>
+        </div>
+        <div class="wrap">
+            <table id="map"></table>
+        </div>
+        <div id="brand"></div>
+    </div>
+    <script src="words.js"></script>
+    <script>
+        const BRAND = 'ANDYMAKE:ANDYTHING';
+        const ROWS = ['', 'LU', 'LR', 'LD', 'LL', 'DU', 'DR', 'DD', 'DL'];
+        const NAMES = { '': 'No hold', LU: 'L stick ↑', LR: 'L stick →', LD: 'L stick ↓', LL: 'L stick ←', DU: 'D-pad ↑', DR: 'D-pad →', DD: 'D-pad ↓', DL: 'D-pad ←' };
+        // Each row: right stick ↑→↓←, hold alone, Y B A X.  -- = unassigned
+        const mk = a => Object.fromEntries(ROWS.map((r, i) => [r, (a[i] || '').split(' ').filter(Boolean).concat(Array(9).fill('--')).slice(0, 9)]));
+        const LAYERS = {
+            Alpha: mk([
+                `Tab Space Enter Bksp -- PredUp ReplPred PredDwn PredClr`,
+                `p g m h ↑ y v w x|q`,
+                `n o s i → " ) ' (`,
+                `e t a r ↓ b f k j|z`,
+                `l u d c ← $ @ # Del`,
+                `1 2 3 4 ! | > : <`,
+                `5 6 7 8 ? % ] & [`,
+                `9 = 0 . ; ~ } _ {`,
+                '* + -- - , ` / ^ \\'
+            ]),
+            'Nav + modifiers (LT)': mk([
+                `PgUp End PgDn Home -- Cut Paste Copy Undo`,
+                `UpcW UpcP UpcA UpcS`,
+                `SlctAll SlctLn`,
+                `Save Find`,
+                `PrtScr Calc Ins Brk -- -- DWFwd -- DWBck`,
+                `Esc AltTab Win ShftTab SWFwd F1 F2 F3 F4`,
+                `S_Ctrl -- Ctrl -- WFwd F5 F6 F7 F8`,
+                `S_Shft -- Shft -- SWBck F9 F10 F11 F12`,
+                `S_Alt -- Alt -- WBck F13 F14 F15 F16`
+            ]),
+            'Mouse + macro (LB)': mk([
+                `-- -- -- -- -- ScrlUp ScrlDwn Click RgtClick`,
+                `-- -- -- -- Mouse↑`,
+                `-- -- -- -- Mouse→`,
+                `-- -- -- -- Mouse↓`,
+                `-- -- -- -- Mouse←`,
+                `-- -- -- -- -- M1 M2 M3 M4`,
+                `-- -- -- -- -- M5 M6 M7 M8`,
+                `-- -- -- -- -- M9 M10 M11 M12`,
+                `-- -- -- -- -- M13 M14 M15 M16`
+            ]),
+            'GUI settings (RB)': mk([])
+        };
+        const $ = id => document.getElementById(id), ta = $('t');
+        let layer = 'Alpha', paused = false, shift = 0, insMode = true, clip = '', undo = [], sugg = [], pick = 0, tap = {}, hold = '', used = false, prev = [], rsDir = null, lsDir = null, lastRow;
+        const say = m => $('status').textContent = m;
+        const sel = () => [ta.selectionStart, ta.selectionEnd];
+        function edit(s, a, b) { undo.push([ta.value, ...sel()]); if (undo.length > 200) undo.shift(); if (a === undefined) [a, b] = sel(); ta.setRangeText(s, a, b, 'end'); }
+        const move = p => ta.setSelectionRange(p, p);
+        const frag = () => ta.value.slice(0, ta.selectionStart).match(/[a-z']*$/i)[0];
+        function predict() { const f = frag().toLowerCase(); pick = 0; sugg = []; if (f) for (const w of WORDS) { if (w.startsWith(f)) sugg.push(w); if (sugg.length == 8) break; } showWords(); }
+        function showWords() { $('words').replaceChildren(...sugg.map((w, i) => { const s = document.createElement('span'); s.textContent = w; if (i == pick) s.className = 'on'; return s })); }
+        function replaceWord(space) { if (!sugg.length) return say('No prediction'); const f = frag(), p = ta.selectionStart; let w = sugg[pick]; if (/^[A-Z]/.test(f)) w = w[0].toUpperCase() + w.slice(1); edit(w + (space ? ' ' : ''), p - f.length, p); space ? (sugg = [], showWords()) : predict(); }
+        function type(c) { if (shift) { c = c.toUpperCase(); if (shift == 1) shift = 0; } let [a, b] = sel(); if (!insMode && a == b && ta.value[a] && ta.value[a] != '\n') b++; edit(c, a, b); predict(); }
+        function letter(k) {
+            const [x, y] = k.split('/'), now = Date.now(), p = ta.selectionStart;
+            if (tap.k == k && now - tap.t < 800 && tap.p == p) { const u = ta.value[p - 1] !== ta.value[p - 1].toLowerCase(); const c = tap.i ? x : y; edit(u ? c.toUpperCase() : c, p - 1, p); tap = { k, t: now, p, i: !tap.i }; predict(); }
+            else { type(x); tap = { k, t: now, p: ta.selectionStart, i: false }; }
+        }
+        function vert(d) {
+            const v = ta.value, p = ta.selectionStart, s = v.lastIndexOf('\n', p - 1) + 1, col = p - s; let n;
+            if (d < 0) { if (!s) return move(0); n = v.lastIndexOf('\n', s - 2) + 1; } else { n = v.indexOf('\n', p) + 1; if (!n) return move(v.length); }
+            const e = v.indexOf('\n', n); move(Math.min(n + col, e < 0 ? v.length : e));
+        }
+        const wordFwd = p => p + ta.value.slice(p).match(/^\W*\w*/)[0].length;
+        const wordBck = p => p - ta.value.slice(0, p).match(/\w*\W*$/)[0].length;
+        const lineStart = () => ta.value.lastIndexOf('\n', ta.selectionStart - 1) + 1;
+        const lineEnd = () => { const e = ta.value.indexOf('\n', ta.selectionStart); return e < 0 ? ta.value.length : e };
+        function upc(mode) {
+            let [a, b] = sel(), v = ta.value;
+            if (mode == 'A') { a = 0; b = v.length; } else if (mode == 'S') { a = Math.max(...['.', '!', '?', '\n'].map(c => v.lastIndexOf(c, b - 2))) + 1; a += v.slice(a).match(/^\s*/)[0].length; } else { a -= v.slice(0, a).match(/[\w']*$/)[0].length; b += v.slice(b).match(/^[\w']*/)[0].length; }
+            const s = v.slice(a, b); edit(mode == 'P' || mode == 'S' ? s.charAt(0).toUpperCase() + s.slice(1) : s.toUpperCase(), a, b);
+        }
+        const ACT = {
+            '↑': () => vert(-1), '↓': () => vert(1), '←': () => move(Math.max(0, ta.selectionStart - 1)), '→': () => move(ta.selectionEnd + 1),
+            Space: () => { type(' '); sugg = []; showWords() }, Tab: () => type('\t'), Enter: () => type('\n'),
+            Bksp: () => { let [a, b] = sel(); if (a == b) a = Math.max(0, a - 1); edit('', a, b); predict() },
+            Del: () => { let [a, b] = sel(); if (a == b) b++; edit('', a, b); predict() },
+            PredUp: () => { if (sugg.length) { pick = (pick + sugg.length - 1) % sugg.length; showWords() } },
+            PredDwn: () => { if (sugg.length) { pick = (pick + 1) % sugg.length; showWords() } },
+            ReplPred: () => replaceWord(false), PredClr: () => { sugg = []; showWords() },
+            Copy: () => clip = ta.value.slice(...sel()), Cut: () => { ACT.Copy(); edit('') }, Paste: () => edit(clip),
+            Undo: () => { const u = undo.pop(); if (u) { ta.value = u[0]; ta.setSelectionRange(u[1], u[2]) } },
+            Home: () => move(lineStart()), End: () => move(lineEnd()), PgUp: () => move(0), PgDn: () => move(ta.value.length),
+            SlctAll: () => ta.select(), SlctLn: () => ta.setSelectionRange(lineStart(), lineEnd()),
+            SWFwd: () => ta.setSelectionRange(ta.selectionStart, wordFwd(ta.selectionEnd)), SWBck: () => ta.setSelectionRange(wordBck(ta.selectionStart), ta.selectionEnd),
+            WFwd: () => move(wordFwd(ta.selectionEnd)), WBck: () => move(wordBck(ta.selectionStart)),
+            DWFwd: () => edit('', ta.selectionStart, wordFwd(ta.selectionEnd)), DWBck: () => edit('', wordBck(ta.selectionStart), ta.selectionEnd),
+            UpcW: () => upc('W'), UpcP: () => upc('P'), UpcA: () => upc('A'), UpcS: () => upc('S'),
+            Ins: () => insMode = !insMode, Shft: () => shift = 1, S_Shft: () => shift = shift == 2 ? 0 : 2
+        };
+        function fire(col) {
+            const k = LAYERS[layer][hold][col]; const seq = [layer, hold && NAMES[hold], col < 4 ? 'R stick ' + '↑→↓←'[col] : col > 4 ? 'YBAX'[col - 5] : ''].filter(Boolean).join(' + ');
+            if (k == '--') return say('Unassigned: ' + seq);
+            say(k + '  (' + seq + ')');
+            if (ACT[k]) ACT[k](); else if (k.includes('/')) letter(k); else if (k.length == 1) type(k); else say('No action in browser: ' + k + '  (' + seq + ')');
+        }
+        function draw() {
+            const L = LAYERS[layer], r = L[hold], show = k => k == '--' ? '' : k;
+            $('layer').textContent = layer + ', ' + NAMES[hold] + (shift ? ', shift on' : '') + (paused ? ', paused (Start resumes)' : '');
+            const pad = (el, keys, mid, colors) => {
+                el.innerHTML = '';
+                [[0, 1, 2], [3, 2, 1], [1, 2, 3], [2, 3, 2]].forEach(([i, row, c]) => { const b = document.createElement('b'); b.textContent = show(keys[i]); if (colors) b.style.color = `var(--${'ybax'[i]})`; b.style.gridArea = row + '/' + c; el.append(b) });
+                const s = document.createElement('small'); s.textContent = mid; s.style.gridArea = '2/2'; el.append(s)
+            };
+            pad($('rs'), r.slice(0, 4), 'R stick'); pad($('fb'), r.slice(5), 'YBAX', true);
+            const row = (cells, tag, cls) => { const tr = document.createElement('tr'); tr.className = cls || ''; cells.forEach(c => { const d = document.createElement(tag); d.textContent = c; tr.append(d) }); return tr };
+            $('map').replaceChildren(row(['Hold', 'R↑', 'R→', 'R↓', 'R←', 'Alone', 'Y', 'B', 'A', 'X'], 'th'), ...ROWS.map(k => row([NAMES[k], ...L[k].map(show)], 'td', k == hold ? 'on' : '')));
+        }
+        const dir = (x, y, old) => { const m = Math.max(Math.abs(x), Math.abs(y)); if (m < .35) return null; if (old !== null || m < .6) return old; return Math.abs(y) >= Math.abs(x) ? (y < 0 ? 0 : 2) : (x > 0 ? 1 : 3) };
+        function poll() {
+            requestAnimationFrame(poll); const g = [...navigator.getGamepads()].find(p => p && p.mapping == 'standard'); if (!g) return;
+            const b = g.buttons.map(x => x.pressed), hit = i => b[i] && !prev[i]; let dirty = b.some((v, i) => v != prev[i]);
+            if (hit(9)) { paused = !paused; }
+            if (hit(8)) $('hint').hidden = !$('hint').hidden;
+            const l = dir(g.axes[0], g.axes[1], lsDir), r = dir(g.axes[2], g.axes[3], rsDir);
+            const d = [12, 15, 13, 14].findIndex(i => b[i]);
+            const now = d >= 0 ? ROWS[5 + d] : l !== null ? ROWS[1 + l] : '';
+            if (now != hold) { if (!paused && hold && !used && now === '') fire(4); hold = now; used = false; dirty = true; }
+            if (!paused) {
+                const toggle = (i, n) => { if (hit(i)) { layer = layer == n ? 'Alpha' : n; say('Layer: ' + layer) } };
+                toggle(6, 'Nav + modifiers (LT)'); toggle(4, 'Mouse + macro (LB)'); toggle(5, 'GUI settings (RB)');
+                if (hit(7)) { replaceWord(true) }
+                if (hit(10)) say('L stick click: sticky mode (not yet defined)');
+                if (hit(11)) say('R stick click: end sticky mode (not yet defined)');
+                if (r !== null && rsDir === null) { used = true; fire(r); dirty = true; }
+                [3, 1, 0, 2].forEach((btn, i) => { if (hit(btn)) { used = true; fire(5 + i); dirty = true; } });
+            }
+            prev = b; lsDir = l; rsDir = r; if (dirty) { ta.focus(); draw(); }
+        }
+        $('brand').textContent = BRAND; draw(); poll();
+    </script>
+</body>
+
+</html>
